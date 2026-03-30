@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Syndicate | Ignite Auto</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5' fill='rgba(196,18,48,0.1)' stroke='%23c41230' stroke-width='4'/%3E%3Cpath d='M 20 60 L 40 50 L 60 70 L 80 30' stroke='%23c41230' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0d0d0d',
+              surface: '#141414',
+              accent: '#c41230',
+              deepred: '#8b0d21',
+              muted: '#666666',
+              border: '#3a3a3a'
+            },
+            fontFamily: {
+              display: ['"Bebas Neue"', 'sans-serif'],
+              serif: ['"Cormorant Garamond"', 'serif'],
+              body: ['Barlow', 'sans-serif'],
+              condensed: ['"Barlow Condensed"', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="bg-primary text-white font-body cursor-none overflow-x-hidden relative">
+
+    <div class="noise-overlay pointer-events-none"></div>
+    <div class="grid-bg pointer-events-none"></div>
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#c41230]/30">
+        <!-- Reusable Head -->
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 interactive group">
+                <svg width="32" height="32" viewBox="0 0 100 100" class="fill-transparent stroke-accent stroke-[4]">
+                    <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="rgba(196,18,48,0.1)" />
+                    <path d="M 20 60 L 40 50 L 60 70 L 80 30" stroke="#c41230" stroke-width="6" fill="none" class="group-hover:stroke-white transition-colors"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display text-2xl tracking-[0.1em] leading-none text-white group-hover:text-accent transition-colors">IGNITE AUTO</span>
+                    <span class="font-condensed text-[10px] uppercase tracking-widest text-muted mt-1 leading-none">Motors</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="listings.html" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Listings</a>
+                <a href="about.html" class="interactive font-condensed uppercase tracking-widest text-sm text-accent transition-colors">About</a>
+                <a href="services.html" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Services</a>
+                <a href="#contact" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button aria-label="Search" class="interactive hidden md:block text-white hover:text-accent transition-colors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></button>
+                <a href="#sell" class="interactive hidden md:inline-flex bg-accent hover:bg-deepred text-white font-condensed uppercase tracking-widest text-sm py-3 px-6 transition-colors shadow-[0_0_15px_rgba(196,18,48,0.3)] hover:shadow-[0_0_25px_rgba(196,18,48,0.6)]">Sell Your Car</a>
+                <button id="mobile-menu-toggle" aria-label="Menu" class="interactive md:hidden text-white"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay Menu (same as index) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0d0d0d] z-[60] flex flex-col items-center justify-center transition-transform duration-500 translate-x-full">
+        <button id="mobile-menu-close" class="absolute top-8 right-8 text-white hover:text-accent interactive"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        <div class="flex flex-col items-center gap-8 text-center">
+            <a href="listings.html" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Listings</a>
+            <a href="about.html" class="font-display text-5xl text-accent hover:text-white interactive transition-colors">About</a>
+            <a href="services.html" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Services</a>
+            <a href="#contact" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-24 min-h-screen relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <header class="mb-24 text-center fade-up relative">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[radial-gradient(circle_at_center,_rgba(196,18,48,0.15)_0%,_rgba(0,0,0,0)_60%)] pointer-events-none z-0"></div>
+                <div class="relative z-10">
+                    <span class="section-label block mb-4">Behind the Black Curtain</span>
+                    <h1 class="font-display text-7xl md:text-9xl text-white mb-6">The <span class="text-accent font-serif italic font-normal">Syndicate</span></h1>
+                    <p class="text-muted text-lg max-w-2xl mx-auto font-light">Ignite Auto was established to serve a very specific demographic: collectors who demand the impossible. We operate in the shadows of the secondary market, moving vehicular masterpieces across borders with total discretion.</p>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-32 items-center">
+                <div class="fade-up relative aspect-square bg-[#0b0b0b] border border-border flex items-center justify-center overflow-hidden group">
+                    <!-- Overlay graphic -->
+                    <div class="absolute inset-0 grid-bg opacity-50 z-0"></div>
+                    <div class="absolute top-8 left-8 bottom-8 right-8 border border-border z-10 flex items-center justify-center p-8 overflow-hidden group-hover:border-accent transition-colors duration-700">
+                        <img src="images/ferrari_enzo_hero.png" class="w-full h-auto object-contain opacity-30 mix-blend-screen grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" alt="Background Texture">
+                        <!-- 1of1 text removed per design feedback -->
+                    </div>
+                </div>
+                <div class="fade-up delay-[100ms]">
+                    <span class="section-label block mb-2">Our Philosophy</span>
+                    <h2 class="font-display text-4xl text-white mb-6">Zero <span class="text-accent">Compromise</span></h2>
+                    <p class="text-muted text-lg mb-6 leading-relaxed">Most brokers sell cars. We curate legacies. Every vehicle that passes through our escrow has been forensically verified, mechanically perfected, and historically validated down to the original factory bolts.</p>
+                    <p class="text-muted text-lg leading-relaxed mb-8">It is this obsession with absolute perfection that has made us the primary acquisition network for royal families, tech billionaires, and secret collectors worldwide.</p>
+                    <div class="border-l-2 border-accent pl-6 py-2">
+                        <p class="font-serif italic text-white text-xl">"Rarity is a commodity. Authenticity is a guarantee. Discretion is absolute."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-border pt-24 pb-12 fade-up">
+                <div class="text-center mb-16">
+                    <span class="section-label block mb-2">Network Reach</span>
+                    <h2 class="font-display text-5xl text-white">Global <span class="text-accent">Presence</span></h2>
+                </div>
+                <!-- World Map abstract representation -->
+                <div class="w-full h-64 bg-surface border border-border relative flex items-center justify-center grid-bg">
+                    <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnPjxtYXJrZXIg...')]"></div> <!-- Abstract map BG placeholder -->
+                    <div class="flex gap-12 font-display text-3xl text-white mix-blend-difference">
+                        <div class="flex flex-col items-center group"><span class="w-2 h-2 bg-accent rounded-full mb-2 shadow-[0_0_10px_#c41230]"></span><span class="group-hover:text-accent transition-colors">Dubai</span></div>
+                        <div class="flex flex-col items-center group"><span class="w-2 h-2 bg-accent rounded-full mb-2 shadow-[0_0_10px_#c41230]"></span><span class="group-hover:text-accent transition-colors">Monaco</span></div>
+                        <div class="flex flex-col items-center group"><span class="w-2 h-2 bg-accent rounded-full mb-2 shadow-[0_0_10px_#c41230]"></span><span class="group-hover:text-accent transition-colors">Miami</span></div>
+                        <div class="flex flex-col items-center group"><span class="w-2 h-2 bg-accent rounded-full mb-2 shadow-[0_0_10px_#c41230]"></span><span class="group-hover:text-accent transition-colors">Tokyo</span></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer class="bg-[#050505] border-t border-border pt-20 pb-10 relative z-10">
+        <!-- Reusing identical footer code to keep standalone function -->
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="inline-flex items-center gap-2 mb-6 interactive group">
+                    <svg width="24" height="24" viewBox="0 0 100 100" class="fill-transparent stroke-accent stroke-[5]"><polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" /><path d="M 20 60 L 40 50 L 60 70 L 80 30" stroke="#c41230" stroke-width="8" fill="none" class="group-hover:stroke-white transition-colors"/></svg>
+                    <span class="font-display text-xl tracking-[0.1em] text-white">IGNITE AUTO</span>
+                </a>
+                <p class="text-muted text-sm max-w-xs mb-8">The absolute pinnacle of automotive engineering, available to those who demand the zenith of speed and luxury.</p>
+            </div>
+            <div class="col-span-1">
+                <h4 class="font-display text-xl text-white mb-6">Company</h4>
+                <ul class="space-y-4">
+                    <li><a href="about.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">About Us</a></li>
+                    <li><a href="listings.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">Inventory</a></li>
+                    <li><a href="services.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">Authentication</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-border pt-6 pb-6 mt-12 bg-primary">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs text-muted font-light">&copy; 2026 Ignite Auto. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span class="font-display text-xl text-border">FIVA</span>
+                    <span class="font-display text-xl text-border">FIA</span>
+                    <span class="font-display text-xl text-border">ICAA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cursor.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('navbar').classList.add('bg-[#0d0d0d]/95', 'backdrop-blur-md', 'border-b', 'border-[#c41230]/30');
+        document.getElementById('navbar').classList.remove('bg-transparent', 'border-transparent');
+    </script>
+</body>
+</html>
+

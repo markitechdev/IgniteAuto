@@ -1,0 +1,285 @@
+/* tailwind.css - Custom Overrides for Ignite Auto */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+body {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  font-family: 'Barlow', sans-serif;
+  cursor: none;
+  /* Custom cursor used */
+  overflow-x: hidden;
+}
+
+/* Hide default cursor on links/buttons too */
+a,
+button,
+input,
+select,
+textarea {
+  cursor: none !important;
+}
+
+/* Custom Premium Selection Color */
+::selection {
+  background-color: #c41230;
+  /* Ignite Red */
+  color: #ffffff;
+}
+
+/* Red Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c41230;
+}
+
+/* Noise/grain overlay removed for premium feel */
+.noise-overlay {
+  display: none;
+}
+
+/* Faint red-tinted grid */
+.grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(196, 18, 48, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 18, 48, 0.04) 1px, transparent 1px);
+}
+
+/* Custom Cursor Elements */
+#cursor-dot,
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #c41230;
+  transition: transform 0.1s ease;
+}
+
+#cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(196, 18, 48, 0.5);
+  transition: width 0.2s ease, height 0.2s ease, transform 0.15s ease-out;
+}
+
+/* Hover effects for cursor */
+body.hovering #cursor-dot {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+body.hovering #cursor-ring {
+  width: 50px;
+  height: 50px;
+  border-color: #c41230;
+  background-color: rgba(196, 18, 48, 0.1);
+}
+
+/* Keyframes */
+@keyframes cinematic-spin {
+  0% {
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+
+  50% {
+    transform: perspective(1200px) rotateY(180deg) scale(0.95);
+  }
+
+  100% {
+    transform: perspective(1200px) rotateY(360deg) scale(1);
+  }
+}
+
+.animate-cinematic-spin {
+  animation: cinematic-spin 20s linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+/* Hypergarage Styles */
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+  color: transparent;
+  transition: -webkit-text-stroke 0.5s ease;
+}
+
+.group:hover .text-outline {
+  -webkit-text-stroke: 1px rgba(196, 18, 48, 0.5);
+}
+
+.car-reflection {
+  transform: scaleY(-0.8) translateY(-4px);
+  opacity: 0.12;
+  filter: blur(4px) contrast(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
+}
+
+.hero-backlight-core {
+  background: radial-gradient(ellipse at 50% 50%, rgba(220, 38, 38, 0.65) 0%, rgba(153, 27, 27, 0.25) 40%, transparent 70%);
+  filter: blur(45px);
+}
+
+.hero-backlight-ambient {
+  background: radial-gradient(ellipse at center, rgba(160, 20, 30, 0.20) 0%, rgba(60, 10, 10, 0.05) 55%, transparent 85%);
+  filter: blur(120px);
+}
+
+.hero-ground-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.75) 25%, rgba(0, 0, 0, 0.3) 50%, transparent 75%);
+  filter: blur(20px);
+}
+
+.car-paint-mask {
+  -webkit-mask-image: url('../images/ferrari_enzo_hero.png');
+  mask-image: url('../images/ferrari_enzo_hero.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+@keyframes elegant-sweep {
+  0% { transform: translateX(-150%) skewX(-15deg); }
+  60% { transform: translateX(200%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.animate-elegant-sweep {
+  animation: elegant-sweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.hero-stage {
+  padding-top: 60px;
+  padding-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .hero-stage {
+    padding-top: 60px;
+    padding-bottom: 24px;
+  }
+}
+
+/* Fallback for fade-up if GSAP/Observer is not present or slow */
+.fade-up {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+
+/* Section Labels */
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #c41230;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Fade-up animations via IntersectionObserver */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile Horizontal Carousels */
+@media (max-width: 767px) {
+  .mobile-carousel {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    gap: 1.5rem;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    grid-template-columns: none;
+    /* Reset grid */
+  }
+
+  .mobile-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-carousel>* {
+    flex: 0 0 85vw !important;
+    scroll-snap-align: center;
+  }
+}

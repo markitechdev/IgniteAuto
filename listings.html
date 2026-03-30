@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Inventory | Ignite Auto</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5' fill='rgba(196,18,48,0.1)' stroke='%23c41230' stroke-width='4'/%3E%3Cpath d='M 20 60 L 40 50 L 60 70 L 80 30' stroke='%23c41230' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0d0d0d',
+              surface: '#141414',
+              accent: '#c41230',
+              deepred: '#8b0d21',
+              muted: '#666666',
+              border: '#3a3a3a'
+            },
+            fontFamily: {
+              display: ['"Bebas Neue"', 'sans-serif'],
+              serif: ['"Cormorant Garamond"', 'serif'],
+              body: ['Barlow', 'sans-serif'],
+              condensed: ['"Barlow Condensed"', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="bg-primary text-white font-body cursor-none overflow-x-hidden relative">
+
+    <!-- Global Effects -->
+    <div class="noise-overlay pointer-events-none"></div>
+    <div class="grid-bg pointer-events-none"></div>
+
+    <!-- Sticky Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#c41230]/30">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 interactive group">
+                <svg width="32" height="32" viewBox="0 0 100 100" class="fill-transparent stroke-accent stroke-[4]">
+                    <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="rgba(196,18,48,0.1)" />
+                    <path d="M 20 60 L 40 50 L 60 70 L 80 30" stroke="#c41230" stroke-width="6" fill="none" class="group-hover:stroke-white transition-colors"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display text-2xl tracking-[0.1em] leading-none text-white group-hover:text-accent transition-colors">IGNITE AUTO</span>
+                    <span class="font-condensed text-[10px] uppercase tracking-widest text-muted mt-1 leading-none">Motors</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Home</a>
+                <a href="listings.html" class="interactive font-condensed uppercase tracking-widest text-sm text-accent transition-colors">Listings</a>
+                <a href="about.html" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">About</a>
+                <a href="services.html" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Services</a>
+                <a href="#contact" class="interactive font-condensed uppercase tracking-widest text-sm text-white hover:text-accent transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button aria-label="Search" class="interactive hidden md:block text-white hover:text-accent transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+                </button>
+                <a href="#sell" class="interactive hidden md:inline-flex bg-accent hover:bg-deepred text-white font-condensed uppercase tracking-widest text-sm py-3 px-6 transition-colors shadow-[0_0_15px_rgba(196,18,48,0.3)] hover:shadow-[0_0_25px_rgba(196,18,48,0.6)]">
+                    Sell Your Car
+                </a>
+                <button id="mobile-menu-toggle" aria-label="Menu" class="interactive md:hidden text-white">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay Menu (same as index) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0d0d0d] z-[60] flex flex-col items-center justify-center transition-transform duration-500 translate-x-full">
+        <button id="mobile-menu-close" class="absolute top-8 right-8 text-white hover:text-accent interactive">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="flex flex-col items-center gap-8 text-center">
+            <a href="index.html" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Home</a>
+            <a href="listings.html" class="font-display text-5xl text-accent hover:text-white interactive transition-colors">Listings</a>
+            <a href="about.html" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">About</a>
+            <a href="services.html" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Services</a>
+            <a href="#contact" class="font-display text-5xl text-white hover:text-accent interactive transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-24 min-h-screen relative z-10">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            
+            <!-- Header -->
+            <header class="mb-16 fade-up relative flex flex-col md:flex-row justify-between items-end gap-8 border-b border-border pb-8">
+                <!-- BG Glow -->
+                <div class="absolute -left-10 -top-10 w-64 h-64 bg-accent blur-[120px] opacity-10 pointer-events-none"></div>
+                
+                <div>
+                    <span class="section-label block mb-2">Global Network</span>
+                    <h1 class="font-display text-6xl md:text-8xl text-white">Secured <span class="text-accent text-5xl md:text-7xl ml-2 font-serif italic font-normal">Inventory</span></h1>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <span class="font-condensed uppercase tracking-widest text-xs text-muted">Sort By:</span>
+                    <select class="bg-transparent border border-border text-white px-4 py-2 font-condensed uppercase tracking-widest text-xs outline-none focus:border-accent interactive appearance-none">
+                        <option value="newest" class="bg-primary text-white">Newest Arrivals</option>
+                        <option value="price_high" class="bg-primary text-white">Price: High to Low</option>
+                        <option value="price_low" class="bg-primary text-white">Price: Low to High</option>
+                        <option value="year" class="bg-primary text-white">Year</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Filters Sidebar -->
+                <aside class="w-full lg:w-64 flex-shrink-0 fade-up">
+                    <div class="sticky top-32 space-y-8">
+                        <div>
+                            <h3 class="font-display text-xl mb-4 border-b border-border pb-2">Marque</h3>
+                            <ul class="space-y-4 pt-2">
+                                <li><label class="flex items-center gap-3 interactive cursor-none group"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><img src="images/ferrari_enzo_hero.png" class="h-5 w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform -scale-x-100"><span class="font-condensed text-sm tracking-wider uppercase">Ferrari (12)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none group"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><img src="images/mclaren.png" class="h-5 w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform"><span class="font-condensed text-sm tracking-wider uppercase">McLaren (8)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none group"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><img src="images/bugatti.png" class="h-5 w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform"><span class="font-condensed text-sm tracking-wider uppercase">Bugatti (4)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none group"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><img src="images/porsche.png" class="h-5 w-auto object-contain drop-shadow-sm group-hover:scale-110 transition-transform"><span class="font-condensed text-sm tracking-wider uppercase">Porsche (7)</span></label></li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-display text-xl mb-4 border-b border-border pb-2">Era</h3>
+                            <ul class="space-y-3">
+                                <li><label class="flex items-center gap-3 interactive cursor-none"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><span class="font-condensed text-sm tracking-wider uppercase">Modern (2020+)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><span class="font-condensed text-sm tracking-wider uppercase">Hybrid Era (2013-2019)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><span class="font-condensed text-sm tracking-wider uppercase">Analog Era (1990-2012)</span></label></li>
+                                <li><label class="flex items-center gap-3 interactive cursor-none"><input type="checkbox" class="accent-accent w-4 h-4 rounded-none bg-primary border-border"><span class="font-condensed text-sm tracking-wider uppercase">Vintage Classics</span></label></li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Grid -->
+                <div class="mobile-carousel flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                    <!-- Row 1 -->
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/mclaren.png" alt="McLaren P1 Carbon Series" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="McLaren" data-model="P1 Carbon Series" data-year="2014" data-power="903 HP" 
+                                data-price="$1.85M" data-mileage="950 mi" data-transmission="7-speed DCT" 
+                                data-fuel="Hybrid" data-features="Full Exposed Carbon Body, Alcantara Track Pack" data-img="images/mclaren.png" data-desc="The McLaren P1 is a masterpiece of aerodynamic engineering and hybrid technology, making it one of the Holy Trinity of hypercars."
+                                data-topspeed="217 mph" data-accel="2.8s" data-drivetrain="RWD" data-engine="3.8L V8 Hybrid">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">McLaren</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">P1 Carbon Series</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2014</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">903 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">3.8L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$1.85M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[100ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/bugatti.png" alt="Bugatti Chiron Pur Sport" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Bugatti" data-model="Chiron Pur Sport" data-year="2021" data-power="1500 HP" 
+                                data-price="$3.60M" data-mileage="320 mi" data-transmission="7-speed DSG" 
+                                data-fuel="Gasoline W16" data-features="Magnesium Wheels, 3D Printed Titanium Exhaust" data-img="images/bugatti.png" data-desc="A track-focused version of the Chiron, featuring shorter gear ratios, massive weight reduction, and extraordinary downforce."
+                                data-topspeed="218 mph" data-accel="2.3s" data-drivetrain="AWD" data-engine="8.0L W16">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Bugatti</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">Chiron Pur Sport</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-muted text-muted text-[9px] font-condensed tracking-widest uppercase shrink-0">Sold</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2021</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">1500 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">8.0L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$3.60M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[200ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/porsche.png" alt="Porsche 918 Spyder Weissach" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Porsche" data-model="918 Spyder Weissach" data-year="2015" data-power="887 HP" 
+                                data-price="$1.95M" data-mileage="1,200 mi" data-transmission="7-speed PDK" 
+                                data-fuel="Hybrid" data-features="Weissach Aero Package, Magnesium Engine Block" data-img="images/porsche.png" data-desc="Part of the legendary Holy Trinity, this hypercar utilizes advanced hybrid systems to deliver instant torque and extreme all-wheel-drive grip."
+                                data-topspeed="214 mph" data-accel="2.2s" data-drivetrain="AWD" data-engine="4.6L V8 Hybrid">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Porsche</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">918 Spyder Weissach</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2015</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">887 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">4.6L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$1.95M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[300ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/ferrari_enzo_hero.png" alt="Ferrari Enzo" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Ferrari" data-model="Enzo" data-year="2003" data-power="651 HP" 
+                                data-price="$4.20M" data-mileage="2,800 mi" data-transmission="6-speed F1" 
+                                data-fuel="Gasoline V12" data-features="Nomex Racing Seats, Carbon Fiber Tub" data-img="images/ferrari_enzo_hero.png" data-desc="Named after the company's founder, the Enzo brought true Formula 1 technology to the road."
+                                data-topspeed="218 mph" data-accel="3.1s" data-drivetrain="RWD" data-engine="6.0L V12">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Ferrari</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">Enzo</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2003</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">651 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">6.0L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$4.20M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Row 2 -->
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/mclaren.png" alt="McLaren Senna GTR" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="McLaren" data-model="P1 Track Edition" data-year="2016" data-power="986 HP" 
+                                data-price="$2.65M" data-mileage="Track Default" data-transmission="7-speed SSG" 
+                                data-fuel="Gasoline V8 Hybrid" data-features="1000kg Downforce, Pure Carbon Chassis" data-img="images/mclaren.png" data-desc="Built to rule the track, this P1 edition sacrifices road legality for uncompromising performance."
+                                data-topspeed="211 mph" data-accel="2.4s" data-drivetrain="RWD" data-engine="3.8L V8 Hybrid">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">McLaren</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">P1 Track Edition</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2020</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">814 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">4.0L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$2.15M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[100ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/bugatti.png" alt="Bugatti Divo" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Bugatti" data-model="Chiron Super Sport" data-year="2022" data-power="1578 HP" 
+                                data-price="$4.85M" data-mileage="110 mi" data-transmission="7-speed DSG" 
+                                data-fuel="Gasoline W16" data-features="Bespoke Coachbuilding, Advanced Lateral Dynamics" data-img="images/bugatti.png" data-desc="A significantly more powerful, track-devouring evolution of the Chiron wrapped in bespoke coaching."
+                                data-topspeed="273 mph" data-accel="2.3s" data-drivetrain="AWD" data-engine="8.0L W16">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Bugatti</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">Chiron Super Sport</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2020</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">1500 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">8.0L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$5.80M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[200ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/porsche.png" alt="Porsche Carrera GT" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Porsche" data-model="918 Spyder RS" data-year="2016" data-power="887 HP" 
+                                data-price="$2.25M" data-mileage="1,100 mi" data-transmission="7-speed PDK" 
+                                data-fuel="Hybrid" data-features="Exposed Carbon Panels, Magnesium Engine Block" data-img="images/porsche.png" data-desc="Part of the legendary Holy Trinity, featuring a screaming Le Mans-derived hybrid drivetrain."
+                                data-topspeed="214 mph" data-accel="2.2s" data-drivetrain="AWD" data-engine="4.6L V8 Hybrid">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Porsche</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">918 Spyder RS</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-muted text-muted text-[9px] font-condensed tracking-widest uppercase shrink-0">Sold</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2005</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">605 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">5.7L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$1.65M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="group relative bg-[#070707] border border-border p-5 transition-all duration-700 hover:-translate-y-1 hover:border-[#333] hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] fade-up interactive delay-[300ms] flex flex-col h-full overflow-hidden cursor-pointer">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20"></div>
+                        
+                        <div class="relative w-full aspect-[16/9] bg-gradient-to-b from-[#111] to-[#040404] flex items-center justify-center overflow-hidden z-10 border border-white/5 mb-5 transition-colors group-hover:border-white/10">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                            <img src="images/ferrari_enzo_hero.png" alt="Ferrari LaFerrari" class="w-[85%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-[1.05] transition-transform duration-700 ease-out relative z-10" loading="lazy">
+                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 flex items-center justify-center pointer-events-none">
+                                <span class="font-condensed tracking-[0.2em] uppercase text-xs text-white border border-white/20 px-6 py-3 bg-black/60 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-2xl backdrop-blur-md">View Specification</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col z-10 relative pointer-events-none">
+                            <a href="#" class="car-details-btn hidden pointer-events-auto"
+                                data-marque="Ferrari" data-model="Enzo FXX" data-year="2005" data-power="848 HP" 
+                                data-price="$4.10M" data-mileage="Track Only" data-transmission="6-speed F1" 
+                                data-fuel="Gasoline V12" data-features="Upgraded Aero, Telemetry Data Logger" data-img="images/ferrari_enzo_hero.png" data-desc="The pinnacle of Ferrari's engineering, pairing a naturally aspirated V12 with a raw track chassis."
+                                data-topspeed="214 mph" data-accel="2.7s" data-drivetrain="RWD" data-engine="6.3L V12">
+                                Details
+                            </a>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="pr-2 truncate">
+                                    <span class="font-condensed uppercase tracking-[0.2em] text-[9px] text-accent block mb-1">Ferrari</span>
+                                    <h3 class="font-display text-2xl text-white group-hover:text-gray-200 transition-colors leading-none truncate">Enzo FXX</h3>
+                                </div>
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-white/5 border border-white/10 text-white text-[9px] font-condensed tracking-widest uppercase shrink-0">Available</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 py-3 mt-auto border-t border-b border-white/5 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Year</span>
+                                    <span class="text-xs text-gray-300 font-medium">2015</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Power</span>
+                                    <span class="text-xs text-gray-300 font-medium">950 HP</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/5 pl-2">
+                                    <span class="text-[8px] text-muted font-condensed uppercase tracking-widest mb-1">Engine</span>
+                                    <span class="text-xs text-gray-300 font-medium truncate">6.3L</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-end mt-auto pt-1">
+                                <span class="font-display text-2xl text-white block leading-none">$3.40M</span>
+                                <span class="text-xs text-accent font-condensed tracking-widest uppercase group-hover:text-white transition-colors">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <button class="border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-condensed tracking-widest uppercase text-sm px-8 py-3 interactive">Load Next Page</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] border-t border-border pt-20 pb-10 relative z-10">
+        <!-- Reusing identical footer code to keep standalone function -->
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="inline-flex items-center gap-2 mb-6 interactive group">
+                    <svg width="24" height="24" viewBox="0 0 100 100" class="fill-transparent stroke-accent stroke-[5]"><polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" /><path d="M 20 60 L 40 50 L 60 70 L 80 30" stroke="#c41230" stroke-width="8" fill="none" class="group-hover:stroke-white transition-colors"/></svg>
+                    <span class="font-display text-xl tracking-[0.1em] text-white">IGNITE AUTO</span>
+                </a>
+                <p class="text-muted text-sm max-w-xs mb-8">The absolute pinnacle of automotive engineering, available to those who demand the zenith of speed and luxury.</p>
+            </div>
+            <div class="col-span-1">
+                <h4 class="font-display text-xl text-white mb-6">Company</h4>
+                <ul class="space-y-4">
+                    <li><a href="about.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">About Us</a></li>
+                    <li><a href="listings.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">Inventory</a></li>
+                    <li><a href="services.html" class="font-condensed uppercase tracking-widest text-xs text-muted hover:text-accent transition-colors interactive">Authentication</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-border pt-6 pb-6 mt-12 bg-primary">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs text-muted font-light">&copy; 2026 Ignite Auto. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span class="font-display text-xl text-border">FIVA</span>
+                    <span class="font-display text-xl text-border">FIA</span>
+                    <span class="font-display text-xl text-border">ICAA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cursor.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Add sticky navbar removal override since inner pages don't start transparent -->
+    <script>
+        document.getElementById('navbar').classList.add('bg-[#0d0d0d]/95', 'backdrop-blur-md', 'border-b', 'border-[#c41230]/30');
+        document.getElementById('navbar').classList.remove('bg-transparent', 'border-transparent');
+    </script>
+</body>
+</html>
+
